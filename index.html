@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ניהול משימות ריטיינר ללקוחות לפי חודשים | MyDay Workspace</title>
+  <title>my day</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzA3IiBoZWlnaHQ9IjMwNyIgdmlld0JveD0iMCAtMyAzMDcgMzA3IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMjA0LjA2OSIgaGVpZ2h0PSI4NS4wMjg2IiByeD0iMjguMzQyOSIgZmlsbD0iIzQwQ0RDNCIvPgo8cmVjdCB5PSIxMDcuNzAzIiB3aWR0aD0iMzA2LjEwMyIgaGVpZ2h0PSI4NS4wMjg2IiByeD0iMjguMzQyOSIgZmlsbD0iI0ZFNzU0RiIvPgo8cmVjdCB5PSIyMTUuNDA2IiB3aWR0aD0iMjU1LjA4NiIgaGVpZ2h0PSI4NS4wMjg2IiByeD0iMjguMzQyOSIgZmlsbD0iIzM0NUZEQyIvPgo8Y2lyY2xlIGN4PSIyNjMuNTg5IiBjeT0iNDIuNTE0MyIgcj0iNDIuNTE0MyIgZmlsbD0iI0Y2QzE0MSIvPgo8L3N2Zz4=">
   <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzA3IiBoZWlnaHQ9IjMwNyIgdmlld0JveD0iMCAtMyAzMDcgMzA3IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMjA0LjA2OSIgaGVpZ2h0PSI4NS4wMjg2IiByeD0iMjguMzQyOSIgZmlsbD0iIzQwQ0RDNCIvPgo8cmVjdCB5PSIxMDcuNzAzIiB3aWR0aD0iMzA2LjEwMyIgaGVpZ2h0PSI4NS4wMjg2IiByeD0iMjguMzQyOSIgZmlsbD0iI0ZFNzU0RiIvPgo8cmVjdCB5PSIyMTUuNDA2IiB3aWR0aD0iMjU1LjA4NiIgaGVpZ2h0PSI4NS4wMjg2IiByeD0iMjguMzQyOSIgZmlsbD0iIzM0NUZEQyIvPgo8Y2lyY2xlIGN4PSIyNjMuNTg5IiBjeT0iNDIuNTE0MyIgcj0iNDIuNTE0MyIgZmlsbD0iI0Y2QzE0MSIvPgo8L3N2Zz4=">
   <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzA3IiBoZWlnaHQ9IjMwNyIgdmlld0JveD0iMCAtMyAzMDcgMzA3IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMjA0LjA2OSIgaGVpZ2h0PSI4NS4wMjg2IiByeD0iMjguMzQyOSIgZmlsbD0iIzQwQ0RDNCIvPgo8cmVjdCB5PSIxMDcuNzAzIiB3aWR0aD0iMzA2LjEwMyIgaGVpZ2h0PSI4NS4wMjg2IiByeD0iMjguMzQyOSIgZmlsbD0iI0ZFNzU0RiIvPgo8cmVjdCB5PSIyMTUuNDA2IiB3aWR0aD0iMjU1LjA4NiIgaGVpZ2h0PSI4NS4wMjg2IiByeD0iMjguMzQyOSIgZmlsbD0iIzM0NUZEQyIvPgo8Y2lyY2xlIGN4PSIyNjMuNTg5IiBjeT0iNDIuNTE0MyIgcj0iNDIuNTE0MyIgZmlsbD0iI0Y2QzE0MSIvPgo8L3N2Zz4=">
@@ -336,79 +336,97 @@
             </svg>
           </button>
         </div>
-        <p class="text-xs text-monday-text-muted px-2">קבוצות חודשיות, עבודות פרטניות, ניהול לקוחות וסטטוסים מתקדם</p>
       </div>
     </div>
 
-    <!-- Top Action Buttons -->
-    <div class="flex flex-wrap items-center gap-2">
-      
-      <!-- Real-time Cloud Sync Badge (Firebase) -->
-      <div id="cloudSyncBadge" class="px-2.5 py-1.5 text-xs font-medium rounded-md transition flex items-center gap-1.5 border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 shadow-2xs cursor-pointer" title="לחצו לרענון סנכרון לענן Firebase">
-        <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span id="cloudSyncText">מסונכרן לענן</span>
+    <!-- Top Right-to-Left End: Minimal Hamburger Menu -->
+    <div class="relative shrink-0" id="headerMenuWrapper">
+      <button id="headerMenuBtn" type="button" aria-label="פתח תפריט פעולות" aria-expanded="false" aria-controls="headerMenuPanel" title="תפריט פעולות והגדרות" class="relative w-10 h-10 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-gray-100 dark:hover:bg-slate-700 text-gray-700 dark:text-gray-200 flex items-center justify-center shadow-2xs transition">
+        <svg id="headerMenuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg id="headerMenuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <!-- Dropdown Panel -->
+      <div id="headerMenuPanel" class="hidden absolute left-0 top-12 w-72 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-2xl shadow-2xl p-3 z-50 space-y-2.5">
+        
+        <!-- Primary Actions -->
+        <div class="space-y-1.5">
+          <div class="px-2 text-[11px] font-semibold text-gray-400 dark:text-slate-500">פעולות מהירות</div>
+          
+          <button id="openAddClientModalBtn" type="button" class="header-menu-auto-close w-full bg-monday-blue hover:bg-monday-blue-hover text-white px-3.5 py-2 text-sm font-semibold rounded-lg shadow-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span>לקוח חדש</span>
+          </button>
+
+          <button id="openAddMonthModalBtn" type="button" class="header-menu-auto-close w-full bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 text-sm font-semibold rounded-lg shadow-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <span>חודש חדש</span>
+          </button>
+
+          <button id="openAddColumnModalBtn" type="button" class="header-menu-auto-close w-full bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 text-monday-blue border border-monday-blue px-3.5 py-2 text-sm font-semibold rounded-lg shadow-2xs transition flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span>משימה חדשה</span>
+          </button>
+        </div>
+
+        <div class="border-t border-gray-100 dark:border-slate-800 pt-2.5 space-y-1.5">
+          <div class="px-2 text-[11px] font-semibold text-gray-400 dark:text-slate-500">תצוגה ונתונים</div>
+
+          <!-- DARK / LIGHT MODE TOGGLE BUTTON -->
+          <button id="themeToggleBtn" type="button" title="החלף בין מצב כהה לבהיר" class="w-full px-3 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg transition flex items-center gap-2 border border-gray-200 dark:border-slate-700">
+            <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 text-indigo-500 block shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+            <span id="themeToggleLabel">מצב כהה</span>
+          </button>
+
+          <!-- Export Data -->
+          <button id="exportDataBtn" type="button" class="header-menu-auto-close w-full px-3 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg transition flex items-center gap-2 border border-gray-200 dark:border-slate-700" title="הורדת קובץ גיבוי של כל המשימות, הלקוחות והסכומים">
+            <svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+            <span>ייצוא נתונים</span>
+          </button>
+
+          <!-- Import Data -->
+          <input type="file" id="importFileInput" accept=".json" class="hidden">
+          <button id="importDataBtn" type="button" class="header-menu-auto-close w-full px-3 py-2 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg transition flex items-center gap-2 border border-gray-200 dark:border-slate-700" title="טעינת קובץ גיבוי ושחזור כל הנתונים">
+            <svg class="w-4 h-4 text-gray-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l4-4m0 0l4 4m-4-4v12"></path>
+            </svg>
+            <span>ייבוא נתונים</span>
+          </button>
+        </div>
+
+        <div class="border-t border-gray-100 dark:border-slate-800 pt-2.5 space-y-1.5">
+          <div class="px-2 text-[11px] font-semibold text-gray-400 dark:text-slate-500">ענן וחשבון</div>
+
+          <!-- Real-time Cloud Sync Badge (Firebase) -->
+          <div id="cloudSyncBadge" class="w-full px-3 py-2 text-xs font-medium rounded-lg transition flex items-center gap-2 border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 shadow-2xs cursor-pointer" title="לחצו לרענון סנכרון לענן Firebase">
+            <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+            <span id="cloudSyncText">מסונכרן לענן</span>
+          </div>
+
+          <!-- Auth User & Sign Out -->
+          <div id="authUserControls" class="hidden w-full items-center justify-between gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 text-gray-700 dark:text-gray-200">
+            <span id="authUserEmailLabel" class="truncate text-[11px] text-gray-500 dark:text-gray-400" dir="ltr"></span>
+            <button id="authSignOutBtn" type="button" class="header-menu-auto-close text-rose-600 dark:text-rose-400 hover:underline font-semibold text-[11px] shrink-0">התנתק</button>
+          </div>
+        </div>
       </div>
-
-      <!-- Auth User & Sign Out -->
-      <div id="authUserControls" class="hidden items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 shadow-2xs">
-        <span id="authUserEmailLabel" class="max-w-[150px] truncate text-[11px] text-gray-500 dark:text-gray-400" dir="ltr"></span>
-        <span class="text-gray-300 dark:text-gray-600">|</span>
-        <button id="authSignOutBtn" type="button" class="text-rose-600 dark:text-rose-400 hover:underline font-semibold text-[11px]">התנתק</button>
-      </div>
-
-      <!-- 1. DARK / LIGHT MODE TOGGLE BUTTON -->
-      <button id="themeToggleBtn" title="החלף בין מצב כהה לבהיר" class="px-2.5 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md transition flex items-center gap-1.5 border border-gray-200 dark:border-gray-700">
-        <!-- Sun Icon (shown in dark mode) -->
-        <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-        </svg>
-        <!-- Moon Icon (shown in light mode) -->
-        <svg id="moonIcon" class="w-4 h-4 text-indigo-500 block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-        </svg>
-        <span id="themeToggleLabel">מצב כהה</span>
-      </button>
-
-      <!-- Export Data -->
-      <button id="exportDataBtn" class="px-3 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md transition flex items-center gap-1.5 border border-gray-200 dark:border-gray-700" title="הורדת קובץ גיבוי של כל המשימות, הלקוחות והסכומים">
-        <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-        </svg>
-        ייצוא נתונים
-      </button>
-
-      <!-- Import Data -->
-      <input type="file" id="importFileInput" accept=".json" class="hidden">
-      <button id="importDataBtn" class="px-3 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md transition flex items-center gap-1.5 border border-gray-200 dark:border-gray-700" title="טעינת קובץ גיבוי ושחזור כל הנתונים">
-        <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l4-4m0 0l4 4m-4-4v12"></path>
-        </svg>
-        ייבוא נתונים
-      </button>
-
-      <!-- Add New Month Group Button -->
-      <button id="openAddMonthModalBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 text-sm font-semibold rounded-md shadow-sm transition flex items-center gap-1.5">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-        </svg>
-        חודש חדש
-      </button>
-
-      <!-- Add New Client Primary Button -->
-      <button id="openAddClientModalBtn" class="bg-monday-blue hover:bg-monday-blue-hover text-white px-4 py-2 text-sm font-semibold rounded-md shadow-sm transition flex items-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
-        </svg>
-        לקוח חדש
-      </button>
-
-      <!-- Add New Task Column Button -->
-      <button id="openAddColumnModalBtn" class="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-monday-blue border border-monday-blue px-3.5 py-2 text-sm font-semibold rounded-md shadow-sm transition flex items-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
-        </svg>
-        משימה חדשה
-      </button>
     </div>
   </header>
 
@@ -2128,16 +2146,16 @@
       dot.className = 'w-2 h-2 rounded-full';
 
       if (status === 'connected') {
-        badge.className = 'px-2.5 py-1.5 text-xs font-medium rounded-md transition flex items-center gap-1.5 border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 shadow-2xs cursor-pointer';
+        badge.className = 'w-full px-3 py-2 text-xs font-medium rounded-lg transition flex items-center gap-2 border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 shadow-2xs cursor-pointer';
         dot.classList.add('bg-emerald-500', 'animate-pulse');
       } else if (status === 'saving') {
-        badge.className = 'px-2.5 py-1.5 text-xs font-medium rounded-md transition flex items-center gap-1.5 border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 shadow-2xs cursor-pointer';
+        badge.className = 'w-full px-3 py-2 text-xs font-medium rounded-lg transition flex items-center gap-2 border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 shadow-2xs cursor-pointer';
         dot.classList.add('bg-amber-500', 'animate-ping');
       } else if (status === 'error') {
-        badge.className = 'px-2.5 py-1.5 text-xs font-medium rounded-md transition flex items-center gap-1.5 border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 shadow-2xs cursor-pointer';
+        badge.className = 'w-full px-3 py-2 text-xs font-medium rounded-lg transition flex items-center gap-2 border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 shadow-2xs cursor-pointer';
         dot.classList.add('bg-rose-500');
       } else {
-        badge.className = 'px-2.5 py-1.5 text-xs font-medium rounded-md transition flex items-center gap-1.5 border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 shadow-2xs cursor-pointer';
+        badge.className = 'w-full px-3 py-2 text-xs font-medium rounded-lg transition flex items-center gap-2 border border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 shadow-2xs cursor-pointer';
         dot.classList.add('bg-gray-400');
       }
     }
@@ -6866,6 +6884,42 @@
       initTheme();
       loadStateFromStorage();
       initFirebase();
+
+      // Hamburger Menu Toggle
+      const headerMenuBtn = document.getElementById('headerMenuBtn');
+      const headerMenuPanel = document.getElementById('headerMenuPanel');
+      const headerMenuWrapper = document.getElementById('headerMenuWrapper');
+      const headerMenuIconOpen = document.getElementById('headerMenuIconOpen');
+      const headerMenuIconClose = document.getElementById('headerMenuIconClose');
+
+      function setHeaderMenuOpen(isOpen) {
+        if (!headerMenuPanel || !headerMenuBtn) return;
+        headerMenuPanel.classList.toggle('hidden', !isOpen);
+        headerMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (headerMenuIconOpen) headerMenuIconOpen.classList.toggle('hidden', isOpen);
+        if (headerMenuIconClose) headerMenuIconClose.classList.toggle('hidden', !isOpen);
+      }
+
+      if (headerMenuBtn && headerMenuPanel) {
+        headerMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setHeaderMenuOpen(headerMenuPanel.classList.contains('hidden'));
+        });
+
+        document.querySelectorAll('.header-menu-auto-close').forEach(btn => {
+          btn.addEventListener('click', () => setHeaderMenuOpen(false));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (headerMenuWrapper && !headerMenuWrapper.contains(e.target)) {
+            setHeaderMenuOpen(false);
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') setHeaderMenuOpen(false);
+        });
+      }
 
       // Cloud Sync Badge Click Action
       const cloudBadge = document.getElementById('cloudSyncBadge');
