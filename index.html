@@ -1980,6 +1980,8 @@
       receiptStatuses: [],
       // Custom CRM columns and standalone CRM clients for Clients Directory
       clientCustomFields: [],
+      crmSortKey: null,
+      crmSortDir: 'asc',
       crmClients: [], // [{ id: 'cf_1', title: 'טלפון', type: 'text' | 'link' }]
       // Tab 1 (Recurring)
       columns: [],
@@ -3046,21 +3048,39 @@
         }
       }
 
-      const allGroups = [...(appState.groups || []), ...(appState.oneOffGroups || [])];
-      allGroups.forEach(g => {
+      function applyPropsToClientObj(target, allowRename) {
+        if (allowRename && updatedProps.name !== undefined) target.name = updatedProps.name;
+        if (updatedProps.driveUrl !== undefined) target.driveUrl = updatedProps.driveUrl;
+        if (updatedProps.websiteUrl !== undefined) target.websiteUrl = updatedProps.websiteUrl;
+        if (updatedProps.instagramUrl !== undefined) target.instagramUrl = updatedProps.instagramUrl;
+        if (updatedProps.facebookUrl !== undefined) target.facebookUrl = updatedProps.facebookUrl;
+        if (updatedProps.tiktokUrl !== undefined) target.tiktokUrl = updatedProps.tiktokUrl;
+        if (updatedProps.notes !== undefined) target.notes = updatedProps.notes;
+        if (updatedProps.customFields) {
+          if (!target.customFields) target.customFields = {};
+          Object.assign(target.customFields, updatedProps.customFields);
+        }
+      }
+
+      // Sync across all Recurring Retainer groups
+      (appState.groups || []).forEach(g => {
         (g.clients || []).forEach(c => {
           if ((c.name || '').trim().toLowerCase() === key) {
-            if (updatedProps.name !== undefined) c.name = updatedProps.name;
-            if (updatedProps.driveUrl !== undefined) c.driveUrl = updatedProps.driveUrl;
-            if (updatedProps.websiteUrl !== undefined) c.websiteUrl = updatedProps.websiteUrl;
-            if (updatedProps.instagramUrl !== undefined) c.instagramUrl = updatedProps.instagramUrl;
-            if (updatedProps.facebookUrl !== undefined) c.facebookUrl = updatedProps.facebookUrl;
-            if (updatedProps.tiktokUrl !== undefined) c.tiktokUrl = updatedProps.tiktokUrl;
-            if (updatedProps.notes !== undefined) c.notes = updatedProps.notes;
-            if (updatedProps.customFields) {
-              if (!c.customFields) c.customFields = {};
-              Object.assign(c.customFields, updatedProps.customFields);
-            }
+            applyPropsToClientObj(c, true);
+          }
+        });
+      });
+
+      // Sync across all One-Off Project groups (both direct name match and assigned client match)
+      (appState.oneOffGroups || []).forEach(g => {
+        (g.clients || []).forEach(c => {
+          const directMatch = (c.name || '').trim().toLowerCase() === key;
+          const assignedName = getRowAssignedClientName(c);
+          const assignedMatch = assignedName && assignedName.toLowerCase() === key;
+          if (directMatch) {
+            applyPropsToClientObj(c, true);
+          } else if (assignedMatch) {
+            applyPropsToClientObj(c, false);
           }
           // If client was renamed, also update any One-Off project assigned to this client
           if (updatedProps.name !== undefined) {
@@ -3085,6 +3105,31 @@
         if (!query) return true;
         return c.name.toLowerCase().includes(query) || (c.notes && c.notes.toLowerCase().includes(query));
       });
+
+      // Apply CRM table sorting (name / paidSoFar / pendingPayment)
+      if (appState.crmSortKey) {
+        const dir = appState.crmSortDir === 'desc' ? -1 : 1;
+        allClients.sort((a, b) => {
+          if (appState.crmSortKey === 'name') {
+            return (a.name || '').localeCompare(b.name || '', 'he', { sensitivity: 'base' }) * dir;
+          }
+          const va = Number(a[appState.crmSortKey]) || 0;
+          const vb = Number(b[appState.crmSortKey]) || 0;
+          return (va - vb) * dir;
+        });
+      }
+
+      function renderCrmSortArrows(key) {
+        const isActive = appState.crmSortKey === key;
+        const upColor = isActive && appState.crmSortDir === 'asc' ? 'text-monday-blue dark:text-sky-400' : 'text-gray-300 dark:text-gray-600';
+        const downColor = isActive && appState.crmSortDir === 'desc' ? 'text-monday-blue dark:text-sky-400' : 'text-gray-300 dark:text-gray-600';
+        return `
+          <span class="inline-flex flex-col leading-none -space-y-0.5 mr-1 shrink-0" aria-hidden="true">
+            <svg class="w-2.5 h-2.5 ${upColor}" viewBox="0 0 10 6" fill="currentColor"><path d="M5 0L10 6H0L5 0Z"/></svg>
+            <svg class="w-2.5 h-2.5 ${downColor}" viewBox="0 0 10 6" fill="currentColor"><path d="M5 6L0 0H10L5 6Z"/></svg>
+          </span>
+        `;
+      }
 
       const customFields = appState.clientCustomFields || [];
 
@@ -3122,9 +3167,24 @@
               <thead>
                 <tr class="bg-gray-50/70 text-xs font-bold text-gray-700 border-b border-gray-200">
                   <th class="w-12 py-3 px-2 text-center border-l border-gray-200">#</th>
-                  <th class="py-3 px-4 min-w-[180px] border-l border-gray-200">שם הלקוח</th>
-                  <th class="py-3 px-3 min-w-[150px] border-l border-gray-200 text-center text-emerald-700 dark:text-emerald-400">💰 שולם עד כה</th>
-                  <th class="py-3 px-3 min-w-[150px] border-l border-gray-200 text-center text-amber-700 dark:text-amber-400">⏳ ממתין לתשלום</th>
+                  <th class="py-3 px-4 min-w-[180px] border-l border-gray-200">
+                    <button type="button" class="crm-sort-btn w-full flex items-center justify-start gap-1 hover:text-monday-blue transition font-bold" data-sort-key="name" title="לחצו למיון לפי שם הלקוח">
+                      <span>שם הלקוח</span>
+                      ${renderCrmSortArrows('name')}
+                    </button>
+                  </th>
+                  <th class="py-3 px-3 min-w-[150px] border-l border-gray-200 text-center text-emerald-700 dark:text-emerald-400">
+                    <button type="button" class="crm-sort-btn w-full flex items-center justify-center gap-1 hover:opacity-80 transition font-bold" data-sort-key="paidSoFar" title="לחצו למיון לפי סכום ששולם עד כה">
+                      <span>💰 שולם עד כה</span>
+                      ${renderCrmSortArrows('paidSoFar')}
+                    </button>
+                  </th>
+                  <th class="py-3 px-3 min-w-[150px] border-l border-gray-200 text-center text-amber-700 dark:text-amber-400">
+                    <button type="button" class="crm-sort-btn w-full flex items-center justify-center gap-1 hover:opacity-80 transition font-bold" data-sort-key="pendingPayment" title="לחצו למיון לפי סכום ממתין לתשלום">
+                      <span>⏳ ממתין לתשלום</span>
+                      ${renderCrmSortArrows('pendingPayment')}
+                    </button>
+                  </th>
                   <th class="py-3 px-3 min-w-[160px] border-l border-gray-200 text-center">📁 Google Drive</th>
                   <th class="py-3 px-3 min-w-[160px] border-l border-gray-200 text-center">🌐 אתר אינטרנט</th>
                   <th class="py-3 px-3 min-w-[150px] border-l border-gray-200 text-center">📸 אינסטגרם</th>
@@ -3252,6 +3312,20 @@
         addClientCrmBtn.addEventListener('click', openAddClientModal);
       }
 
+      crmContainer.querySelectorAll('.crm-sort-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-sort-key');
+          if (appState.crmSortKey === key) {
+            appState.crmSortDir = appState.crmSortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            appState.crmSortKey = key;
+            // Default: name A->Z, financial columns highest->lowest
+            appState.crmSortDir = key === 'name' ? 'asc' : 'desc';
+          }
+          renderClientsCrmTab();
+        });
+      });
+
       crmContainer.querySelectorAll('.crm-open-card-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const gId = btn.getAttribute('data-group-id');
@@ -3268,7 +3342,8 @@
           const val = e.target.value.trim();
           syncClientDetailsAcrossAllGroups(clientName, { [field]: val });
           saveStateToStorage();
-          showToast('פרטי הלקוח עודכנו בכל הלוח', 'success');
+          renderBoard();
+          showToast('פרטי הלקוח עודכנו בכל הדפים והחודשים', 'success');
         });
       });
 
@@ -5309,6 +5384,22 @@
       document.getElementById('clientCardGroupBadge').textContent = group.name || '';
       document.getElementById('clientDetailsNameInput').value = client.name || '';
 
+      // Always pull the latest synced client profile across CRM & all months
+      const canonicalName = (getRowAssignedClientName(client) || client.name || '').trim().toLowerCase();
+      const crmMaster = (appState.crmClients || []).find(c => (c.name || '').trim().toLowerCase() === canonicalName);
+      if (crmMaster) {
+        if (crmMaster.driveUrl !== undefined) client.driveUrl = crmMaster.driveUrl;
+        if (crmMaster.websiteUrl !== undefined) client.websiteUrl = crmMaster.websiteUrl;
+        if (crmMaster.instagramUrl !== undefined) client.instagramUrl = crmMaster.instagramUrl;
+        if (crmMaster.facebookUrl !== undefined) client.facebookUrl = crmMaster.facebookUrl;
+        if (crmMaster.tiktokUrl !== undefined) client.tiktokUrl = crmMaster.tiktokUrl;
+        if (crmMaster.notes !== undefined) client.notes = crmMaster.notes;
+        if (crmMaster.customFields) {
+          if (!client.customFields) client.customFields = {};
+          Object.assign(client.customFields, crmMaster.customFields);
+        }
+      }
+
       updateCardRowDriveView(client.driveUrl);
       document.getElementById('clientDriveUrlInput').value = client.driveUrl || '';
 
@@ -5366,7 +5457,7 @@
           const val = e.target.value.trim();
           if (!client.customFields) client.customFields = {};
           client.customFields[cfId] = val;
-          syncClientDetailsAcrossAllGroups(client.name, { customFields: { [cfId]: val } });
+          syncClientDetailsAcrossAllGroups(getRowAssignedClientName(client) || client.name, { customFields: { [cfId]: val } });
           saveStateToStorage();
           renderBoard();
           showToast('הפרט נשמר והתעדכן בטבלת ניהול לקוחות', 'success');
@@ -5480,44 +5571,45 @@
       const { client } = findGroupAndClientAcrossAll(groupId, clientId);
       if (!client) return;
 
+      const syncKeyName = getRowAssignedClientName(client) || client.name;
       if (field === 'drive') {
         client.driveUrl = document.getElementById('clientDriveUrlInput').value.trim();
-        syncClientDetailsAcrossAllGroups(client.name, { driveUrl: client.driveUrl });
+        syncClientDetailsAcrossAllGroups(syncKeyName, { driveUrl: client.driveUrl });
         updateCardRowDriveView(client.driveUrl);
         document.getElementById('driveEditContainer').classList.add('hidden');
         document.getElementById('driveViewContainer').classList.remove('hidden');
         showToast('קישור Google Drive עודכן', 'success');
       } else if (field === 'website') {
         client.websiteUrl = document.getElementById('clientWebsiteUrlInput').value.trim();
-        syncClientDetailsAcrossAllGroups(client.name, { websiteUrl: client.websiteUrl });
+        syncClientDetailsAcrossAllGroups(syncKeyName, { websiteUrl: client.websiteUrl });
         updateCardRowWebsiteView(client.websiteUrl);
         document.getElementById('websiteEditContainer').classList.add('hidden');
         document.getElementById('websiteViewContainer').classList.remove('hidden');
         showToast('קישור האתר עודכן', 'success');
       } else if (field === 'instagram') {
         client.instagramUrl = document.getElementById('clientInstagramInput').value.trim();
-        syncClientDetailsAcrossAllGroups(client.name, { instagramUrl: client.instagramUrl });
+        syncClientDetailsAcrossAllGroups(syncKeyName, { instagramUrl: client.instagramUrl });
         updateCardRowInstagramView(client.instagramUrl);
         document.getElementById('instagramEditContainer').classList.add('hidden');
         document.getElementById('instagramViewContainer').classList.remove('hidden');
         showToast('קישור Instagram עודכן', 'success');
       } else if (field === 'facebook') {
         client.facebookUrl = document.getElementById('clientFacebookInput').value.trim();
-        syncClientDetailsAcrossAllGroups(client.name, { facebookUrl: client.facebookUrl });
+        syncClientDetailsAcrossAllGroups(syncKeyName, { facebookUrl: client.facebookUrl });
         updateCardRowFacebookView(client.facebookUrl);
         document.getElementById('facebookEditContainer').classList.add('hidden');
         document.getElementById('facebookViewContainer').classList.remove('hidden');
         showToast('קישור Facebook עודכן', 'success');
       } else if (field === 'tiktok') {
         client.tiktokUrl = document.getElementById('clientTiktokInput').value.trim();
-        syncClientDetailsAcrossAllGroups(client.name, { tiktokUrl: client.tiktokUrl });
+        syncClientDetailsAcrossAllGroups(syncKeyName, { tiktokUrl: client.tiktokUrl });
         updateCardRowTiktokView(client.tiktokUrl);
         document.getElementById('tiktokEditContainer').classList.add('hidden');
         document.getElementById('tiktokViewContainer').classList.remove('hidden');
         showToast('קישור TikTok עודכן', 'success');
       } else if (field === 'notes') {
         client.notes = document.getElementById('clientNotesInput').value.trim();
-        syncClientDetailsAcrossAllGroups(client.name, { notes: client.notes });
+        syncClientDetailsAcrossAllGroups(syncKeyName, { notes: client.notes });
         updateCardRowNotesView(client.notes);
         document.getElementById('notesEditContainer').classList.add('hidden');
         document.getElementById('notesViewContainer').classList.remove('hidden');
